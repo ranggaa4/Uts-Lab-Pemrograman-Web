@@ -1,0 +1,274 @@
+
+/* Variabel CSS: Mendefinisikan variabel warna dan efek untuk konsistensi styling */
+:root {
+  --primary-color: #2e7d32; /* Warna utama hijau gelap */
+  --secondary-color: #388e3c; /* Warna sekunder hijau sedang */
+  --accent-color: #4caf50; /* Warna aksen hijau terang */
+  --light-bg: #f4f7f5; /* Latar belakang terang */
+  --white: #ffffff; /* Warna putih */
+  --text-color: #333; /* Warna teks utama */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Efek bayangan */
+  --transition: all 0.3s ease; /* Transisi halus */
+}
+
+/* Reset Global: Mengatur ulang margin, padding, dan box-sizing untuk semua elemen */
+* {
+  margin: 0; /* Menghilangkan margin default */
+  padding: 0; /* Menghilangkan padding default */
+  box-sizing: border-box; /* Menggunakan box-sizing border-box untuk layout yang lebih mudah */
+}
+
+/* Styling Body: Mengatur font, latar belakang, warna teks, dan overflow untuk seluruh halaman */
+body {
+  font-family: 'Poppins', sans-serif; /* Font utama Poppins */
+  background: linear-gradient(135deg, var(--light-bg) 0%, #e8f5e8 100%); /* Gradien latar belakang hijau muda */
+  color: var(--text-color); /* Warna teks utama */
+  line-height: 1.8; /* Tinggi baris untuk keterbacaan */
+  overflow-x: hidden; /* Menghilangkan scroll horizontal */
+}
+
+/* Navbar: Styling untuk bilah navigasi */
+.navbar {
+  background: var(--white); /* Latar belakang putih */
+  backdrop-filter: blur(10px); /* Efek blur untuk transparansi */
+  box-shadow: var(--shadow); /* Bayangan */
+  padding: 15px 0; /* Padding vertikal */
+  position: sticky; /* Posisi sticky untuk tetap di atas saat scroll */
+  top: 0; /* Posisi atas */
+  z-index: 100; /* Z-index tinggi untuk di atas elemen lain */
+  transition: var(--transition); /* Transisi halus */
+}
+
+/* Kontainer Navbar: Layout untuk kontainer navbar */
+.navbar .container {
+  max-width: 1200px; /* Lebar maksimal */
+  margin: 0 auto; /* Margin otomatis untuk centering */
+  display: flex; /* Flexbox untuk layout */
+  justify-content: space-between; /* Ruang antara elemen */
+  align-items: center; /* Alignment vertikal center */
+  padding: 0 20px; /* Padding horizontal */
+}
+
+/* Logo Navbar: Styling untuk logo */
+.navbar .logo {
+  font-size: 24px; /* Ukuran font */
+  color: var(--primary-color); /* Warna teks */
+  text-decoration: none; /* Menghilangkan underline */
+  font-weight: 700; /* Ketebalan font */
+  transition: var(--transition); /* Transisi */
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); /* Gradien background */
+  -webkit-background-clip: text; /* Clip background ke teks untuk WebKit */
+  -webkit-text-fill-color: transparent; /* Mengisi teks dengan transparan */
+  background-clip: text; /* Clip background ke teks */
+}
+
+/* Tautan Navigasi: Styling untuk tautan menu */
+.navbar .nav-links a {
+  text-decoration: none; /* Menghilangkan underline */
+  color: var(--text-color); /* Warna teks */
+  margin-left: 25px; /* Margin kiri */
+  transition: var(--transition); /* Transisi */
+  font-weight: 500; /* Ketebalan font */
+  position: relative; /* Posisi relatif untuk pseudo-element */
+}
+
+/* Pseudo-element After: Garis bawah untuk tautan */
+.navbar .nav-links a::after {
+  content: ''; /* Konten kosong */
+  position: absolute; /* Posisi absolut */
+  width: 0; /* Lebar awal 0 */
+  height: 2px; /* Tinggi garis */
+  bottom: -5px; /* Posisi bawah */
+  left: 0; /* Posisi kiri */
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); /* Gradien background */
+  transition: var(--transition); /* Transisi */
+}
+
+/* Hover dan Active After: Memperluas garis bawah saat hover atau aktif */
+.navbar .nav-links a:hover::after,
+.navbar .nav-links .active::after {
+  width: 100%; /* Lebar penuh */
+}
+
+/* Hover Tautan: Mengubah warna dan posisi saat hover */
+.navbar .nav-links a:hover {
+  color: var(--primary-color); /* Warna hover */
+  transform: translateY(-2px); /* Geser ke atas */
+}
+
+/* Active Tautan: Styling untuk tautan aktif */
+.navbar .nav-links .active {
+  color: var(--primary-color); /* Warna aktif */
+  font-weight: 600; /* Ketebalan font lebih tebal */
+}
+
+/* Hero Section: Styling untuk bagian hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); /* Gradien background */
+  color: var(--white); /* Warna teks putih */
+  text-align: center; /* Alignment center */
+  padding: 80px 20px; /* Padding */
+  position: relative; /* Posisi relatif */
+  overflow: hidden; /* Overflow hidden */
+}
+
+/* Pseudo-element Before Hero: Efek grain pada hero */
+.hero::before {
+  content: ''; /* Konten kosong */
+  position: absolute; /* Posisi absolut */
+  top: 0; /* Posisi atas */
+  left: 0; /* Posisi kiri */
+  right: 0; /* Posisi kanan */
+  bottom: 0; /* Posisi bawah */
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>'); /* Background SVG grain */
+  opacity: 0.3; /* Opacity */
+}
+
+/* Heading Hero: Styling untuk judul hero */
+.hero h1 {
+  font-size: 42px; /* Ukuran font */
+  margin-bottom: 15px; /* Margin bawah */
+  font-weight: 700; /* Ketebalan font */
+  animation: fadeInUp 1s ease-out; /* Animasi fade in */
+}
+
+/* Paragraf Hero: Styling untuk paragraf hero */
+.hero p {
+  font-size: 20px; /* Ukuran font */
+  opacity: 0.9; /* Opacity */
+  animation: fadeInUp 1s ease-out 0.2s both; /* Animasi dengan delay */
+}
+
+/* Keyframes FadeInUp: Definisi animasi fade in dari bawah */
+@keyframes fadeInUp {
+  from {
+    opacity: 0; /* Opacity awal */
+    transform: translateY(30px); /* Posisi awal */
+  }
+  to {
+    opacity: 1; /* Opacity akhir */
+    transform: translateY(0); /* Posisi akhir */
+  }
+}
+
+/* Content Section: Styling untuk bagian konten utama */
+.content {
+  max-width: 1000px; /* Lebar maksimal */
+  margin: 60px auto; /* Margin vertikal dan centering */
+  background: var(--white); /* Latar belakang putih */
+  padding: 50px; /* Padding */
+  border-radius: 20px; /* Sudut melengkung */
+  box-shadow: var(--shadow); /* Bayangan */
+  position: relative; /* Posisi relatif */
+  backdrop-filter: blur(10px); /* Efek blur */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Border transparan */
+}
+
+/* Heading 2 Content: Styling untuk heading level 2 */
+.content h2 {
+  color: var(--primary-color); /* Warna teks */
+  margin-top: 30px; /* Margin atas */
+  font-size: 28px; /* Ukuran font */
+  font-weight: 600; /* Ketebalan font */
+  position: relative; /* Posisi relatif */
+}
+
+/* Pseudo-element Before H2: Garis bawah untuk heading */
+.content h2::before {
+  content: ''; /* Konten kosong */
+  position: absolute; /* Posisi absolut */
+  left: 0; /* Posisi kiri */
+  bottom: -5px; /* Posisi bawah */
+  width: 50px; /* Lebar */
+  height: 3px; /* Tinggi */
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color)); /* Gradien background */
+  border-radius: 2px; /* Sudut melengkung */
+}
+
+/* Heading 3 Content: Styling untuk heading level 3 */
+.content h3 {
+  color: var(--secondary-color); /* Warna teks */
+  margin-top: 25px; /* Margin atas */
+  font-size: 22px; /* Ukuran font */
+  font-weight: 500; /* Ketebalan font */
+}
+
+/* Paragraf Content: Styling untuk paragraf */
+.content p {
+  text-align: justify; /* Alignment justify */
+  margin-top: 15px; /* Margin atas */
+  font-size: 16px; /* Ukuran font */
+  line-height: 1.7; /* Tinggi baris */
+}
+
+/* Footer: Styling untuk bagian footer */
+footer {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); /* Gradien background */
+  color: var(--white); /* Warna teks putih */
+  text-align: center; /* Alignment center */
+  padding: 20px 0; /* Padding vertikal */
+  font-size: 14px; /* Ukuran font */
+  margin-top: 60px; /* Margin atas */
+  position: relative; /* Posisi relatif */
+}
+
+/* Pseudo-element Before Footer: Garis atas footer */
+footer::before {
+  content: ''; /* Konten kosong */
+  position: absolute; /* Posisi absolut */
+  top: 0; /* Posisi atas */
+  left: 0; /* Posisi kiri */
+  right: 0; /* Posisi kanan */
+  height: 4px; /* Tinggi */
+  background: linear-gradient(90deg, var(--accent-color), var(--primary-color), var(--accent-color)); /* Gradien background */
+}
+
+/* Responsive Design: Media query untuk layar kecil */
+@media (max-width: 768px) {
+  /* Kontainer Navbar Responsive: Mengubah layout ke kolom */
+  .navbar .container {
+    flex-direction: column; /* Arah flex kolom */
+    padding: 10px 20px; /* Padding */
+  }
+
+  /* Nav Links Responsive: Margin atas */
+  .navbar .nav-links {
+    margin-top: 10px; /* Margin atas */
+  }
+
+  /* Tautan Nav Responsive: Margin kiri lebih kecil */
+  .navbar .nav-links a {
+    margin-left: 15px; /* Margin kiri */
+  }
+
+  /* Hero Responsive: Padding lebih kecil */
+  .hero {
+    padding: 50px 20px; /* Padding */
+  }
+
+  /* H1 Hero Responsive: Ukuran font lebih kecil */
+  .hero h1 {
+    font-size: 28px; /* Ukuran font */
+  }
+
+  /* P Hero Responsive: Ukuran font lebih kecil */
+  .hero p {
+    font-size: 16px; /* Ukuran font */
+  }
+
+  /* Content Responsive: Margin dan padding lebih kecil */
+  .content {
+    margin: 30px 20px; /* Margin */
+    padding: 30px 20px; /* Padding */
+  }
+
+  /* H2 Content Responsive: Ukuran font lebih kecil */
+  .content h2 {
+    font-size: 24px; /* Ukuran font */
+  }
+
+  /* H3 Content Responsive: Ukuran font lebih kecil */
+  .content h3 {
+    font-size: 20px; /* Ukuran font */
+  }
+}

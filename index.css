@@ -1,0 +1,278 @@
+
+/* Variabel CSS: Mendefinisikan properti kustom untuk warna, latar belakang, bayangan, dan transisi yang digunakan di seluruh stylesheet */
+:root {
+  --primary-color: #2e7d32; /* Warna utama hijau untuk branding kesehatan */
+  --secondary-color: #388e3c; /* Warna sekunder untuk variasi */
+  --accent-color: #4caf50; /* Warna aksen untuk highlight */
+  --light-bg: #f4f7f5; /* Background terang untuk kesan segar */
+  --white: #ffffff; /* Putih standar */
+  --text-color: #333; /* Warna teks utama */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Bayangan standar untuk kedalaman */
+  --transition: all 0.3s ease; /* Transisi halus untuk interaksi */
+}
+
+/* Reset Global: Menghapus margin dan padding default, serta mengatur box-sizing ke border-box untuk tata letak yang konsisten */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Styling Body: Mengatur font family, gradien latar belakang, warna teks, tinggi baris, dan mencegah overflow horizontal */
+body {
+  font-family: 'Poppins', sans-serif; /* Font modern dan readable */
+  background: linear-gradient(135deg, var(--light-bg) 0%, #e8f5e8 100%); /* Gradients: Background gradien untuk kedalaman visual */
+  color: var(--text-color);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* Kontainer Navbar: Mengatur bilah navigasi dengan latar belakang, efek blur, bayangan, posisi sticky, dan transisi */
+.navbar {
+  background: var(--white);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: var(--transition);
+}
+
+/* Tata Letak Navbar: Mengatur kontainer navbar dengan lebar maksimal, flexbox untuk penyebaran item, dan padding */
+.navbar .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* Styling Logo: Mengatur logo dengan font besar, efek teks gradien, dan transisi */
+.logo {
+  color: var(--primary-color);
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Tautan Navigasi: Mengatur tautan nav dengan warna, spasi, font, dan posisi relatif untuk pseudo-elemen */
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-color);
+  margin-left: 25px;
+  transition: var(--transition);
+  font-weight: 500;
+  position: relative;
+}
+
+/* Pseudo-elemen Garis Bawah Nav: Membuat efek garis bawah animasi untuk tautan nav */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  transition: var(--transition);
+}
+
+/* Garis Bawah Aktif/Hover: Memperluas garis bawah ke lebar penuh saat hover atau status aktif */
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Hover Tautan Nav: Mengubah warna dan mengangkat tautan sedikit saat hover atau aktif */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Bagian Hero: Memusatkan konten, menambah padding, latar belakang gradien, teks putih, dan posisi relatif untuk overlay */
+.hero {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay Latar Belakang Hero: Menambah overlay tekstur grain halus ke bagian hero */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.3;
+}
+
+/* Heading Hero: Mengatur heading utama dengan font besar, berat tebal, dan animasi fade-in */
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* Paragraf Hero: Mengatur subjudul dengan ukuran font, opacity, dan animasi fade-in tertunda */
+.hero p {
+  font-size: 20px;
+  opacity: 0.9;
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+/* Animasi Fade In Up: Keyframes untuk menganimasikan elemen fade in dari bawah */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kontainer Konten: Mengatur kontainer utama dengan lebar maksimal, latar belakang putih, padding, sudut bulat, bayangan, dan efek blur */
+.content {
+  max-width: 1000px;
+  margin: 60px auto;
+  background: var(--white);
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Heading Konten: Mengatur heading dalam konten dengan warna primer, margin, font, dan posisi relatif untuk pseudo-elemen */
+.content h2 {
+  color: var(--primary-color);
+  margin-top: 30px;
+  font-size: 28px;
+  font-weight: 600;
+  position: relative;
+}
+
+/* Pseudo-elemen Garis Bawah Heading: Menambah garis gradien di bawah heading konten */
+.content h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  border-radius: 2px;
+}
+
+/* Paragraf Konten: Mengatur paragraf dengan rata kanan-kiri, margin, font, dan tinggi baris */
+.content p {
+  text-align: justify;
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Daftar Highlight: Mengatur daftar tanpa style default, menggunakan grid untuk layout responsif */
+.highlight ul {
+  margin-top: 15px;
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+/* Item Highlight: Mengatur item daftar dengan gradien latar belakang, padding, sudut bulat, bayangan, transisi, dan border kiri */
+.highlight li {
+  background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+  border-left: 4px solid var(--primary-color);
+}
+
+/* Hover Item Highlight: Mengangkat item dan meningkatkan bayangan saat hover */
+.highlight li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer: Mengatur footer dengan latar belakang gradien, teks putih, pusat, padding, font kecil, margin atas, dan posisi relatif */
+footer {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+  margin-top: 60px;
+  position: relative;
+}
+
+/* Border Atas Footer: Menambah border gradien di atas footer */
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color), var(--primary-color), var(--accent-color));
+}
+
+/* Desain Responsif: Media queries untuk layar lebih kecil dari 768px, menyesuaikan layout untuk perangkat mobile */
+@media (max-width: 768px) {
+  .navbar .container {
+    flex-direction: column;
+    padding: 10px 20px;
+  }
+
+  .nav-links {
+    margin-top: 10px;
+  }
+
+  .nav-links a {
+    margin-left: 15px;
+  }
+
+  .hero {
+    padding: 60px 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .content {
+    margin: 30px 20px;
+    padding: 30px 20px;
+  }
+
+  .content h2 {
+    font-size: 24px;
+  }
+
+  .highlight ul {
+    grid-template-columns: 1fr;
+  }
+}

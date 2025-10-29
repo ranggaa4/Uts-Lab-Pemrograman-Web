@@ -1,0 +1,133 @@
+<!-- Deklarasi DOCTYPE: Menentukan bahwa dokumen ini adalah HTML5 -->
+<!DOCTYPE html>
+<!-- Elemen Root HTML: Elemen utama yang membungkus seluruh dokumen, dengan bahasa Indonesia -->
+<html lang="id">
+<!-- Bagian Head: Berisi metadata, judul, dan link ke stylesheet -->
+<head>
+  <!-- Meta Charset: Mengatur encoding karakter ke UTF-8 untuk mendukung karakter khusus -->
+  <meta charset="UTF-8">
+  <!-- Meta Viewport: Mengatur tampilan responsif pada perangkat mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Judul Halaman: Judul yang muncul di tab browser -->
+  <title>HealthLineID – Tips Kesehatan</title>
+  <!-- Link Stylesheet: Menghubungkan file CSS eksternal untuk styling halaman -->
+  <link rel="stylesheet" href="tips.css">
+</head>
+<!-- Elemen Body: Berisi konten utama halaman yang akan ditampilkan di browser -->
+<body>
+
+  <!-- Navigasi: Bilah navigasi untuk menu utama situs -->
+  <nav class="navbar">
+    <!-- Logo: Tautan ke halaman utama dengan nama situs -->
+    <a href="index.html" class="logo">HealthLineID</a>
+    <!-- Tautan Navigasi: Daftar tautan menu -->
+    <div class="nav-links">
+      <!-- Tautan Beranda: Menuju halaman utama -->
+      <a href="index.html">Beranda</a>
+      <!-- Tautan Tips Kesehatan: Menuju halaman ini, dengan kelas aktif -->
+      <a href="health.html" class="active">Tips Kesehatan</a>
+      <!-- Tautan Gaya Hidup Sehat: Menuju halaman lifestyle -->
+      <a href="lifestyle.html">Gaya Hidup Sehat</a>
+    </div>
+  </nav>
+
+  <!-- Section Hero: Bagian header dengan judul dan deskripsi utama halaman -->
+  <section class="hero">
+    <!-- Heading Utama: Judul halaman -->
+    <h2>Tips Kesehatan</h2>
+    <!-- Paragraf Deskripsi: Subjudul atau tagline halaman -->
+    <p>Jaga tubuh dan pikiranmu dengan langkah-langkah sederhana setiap hari 💪</p>
+  </section>
+
+  <!-- Section Tips Container: Kontainer untuk kartu tips kesehatan -->
+  <section class="tips-container"> 
+    <!-- Tip Card Stres: Kartu pertama untuk tips mengatasi stres -->
+    <div class="tip-card">
+      <!-- Heading Tip: Judul tip tentang stres -->
+      <h3>Cara Mengatasi Stres Ringan</h3>
+      <!-- Paragraf Deskripsi: Deskripsi singkat tentang stres -->
+      <p>Stres adalah hal yang wajar, tetapi jika dibiarkan bisa memengaruhi kesehatan mental dan fisikmu.</p>
+      <!-- Button Toggle: Tombol untuk menampilkan detail -->
+      <button onclick="toggleDetail('stres')">Baca Selengkapnya</button>
+      <!-- Detail Stres: Div yang berisi detail tips, awalnya tersembunyi -->
+      <div id="stres" class="detail">
+        <!-- Daftar Tips: Daftar poin untuk tips mengatasi stres -->
+        <ul>
+          <!-- Item 1: Tips santai -->
+          <li>Luangkan waktu untuk bersantai dan lakukan hal yang kamu sukai.</li>
+          <!-- Item 2: Tips meditasi -->
+          <li>Cobalah teknik pernapasan atau meditasi untuk menenangkan pikiran.</li>
+          <!-- Item 3: Tips kafein -->
+          <li>Kurangi konsumsi kafein dan tidur cukup setiap malam.</li>
+          <!-- Item 4: Tips berbagi -->
+          <li>Berbagi cerita dengan teman atau keluarga untuk meringankan beban pikiran.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tip Card Imun: Kartu kedua untuk tips daya tahan tubuh -->
+    <div class="tip-card">
+      <!-- Heading Tip: Judul tip tentang daya tahan tubuh -->
+      <h3>Cara Menjaga Daya Tahan Tubuh Saat Musim Hujan</h3>
+      <!-- Paragraf Deskripsi: Deskripsi singkat tentang risiko musim hujan -->
+      <p>Musim hujan seringkali membuat tubuh lebih rentan terhadap penyakit seperti flu dan batuk.</p>
+      <!-- Button Toggle: Tombol untuk menampilkan detail -->
+      <button onclick="toggleDetail('imun')">Baca Selengkapnya</button>
+      <!-- Detail Imun: Div yang berisi detail tips, awalnya tersembunyi -->
+      <div id="imun" class="detail">
+        <!-- Daftar Tips: Daftar poin untuk tips menjaga daya tahan tubuh -->
+        <ul>
+          <!-- Item 1: Tips nutrisi -->
+          <li>Konsumsi makanan bergizi seperti sayur, buah, dan protein tanpa lemak.</li>
+          <!-- Item 2: Tips hidrasi -->
+          <li>Perbanyak minum air putih agar tubuh tidak dehidrasi.</li>
+          <!-- Item 3: Tips pakaian -->
+          <li>Gunakan pakaian hangat dan hindari kehujanan secara langsung.</li>
+          <!-- Item 4: Tips istirahat -->
+          <li>Istirahat cukup dan olahraga ringan untuk menjaga kebugaran.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tip Card Mata: Kartu ketiga untuk tips kesehatan mata -->
+    <div class="tip-card">
+      <!-- Heading Tip: Judul tip tentang kesehatan mata -->
+      <h3>Cara Menjaga Kesehatan Mata Saat Menatap Layar HP</h3>
+      <!-- Paragraf Deskripsi: Deskripsi singkat tentang risiko layar HP -->
+      <p>Terlalu lama menatap layar HP dapat menyebabkan mata lelah, kering, dan pandangan kabur.</p>
+      <!-- Button Toggle: Tombol untuk menampilkan detail -->
+      <button onclick="toggleDetail('mata')">Baca Selengkapnya</button>
+      <!-- Detail Mata: Div yang berisi detail tips, awalnya tersembunyi -->
+      <div id="mata" class="detail">
+        <!-- Daftar Tips: Daftar poin untuk tips menjaga kesehatan mata -->
+        <ul>
+          <!-- Item 1: Tips 20-20-20 -->
+          <li>Gunakan aturan 20-20-20: setiap 20 menit lihat objek sejauh 20 kaki selama 20 detik.</li>
+          <!-- Item 2: Tips kecerahan -->
+          <li>Atur kecerahan layar sesuai pencahayaan ruangan.</li>
+          <!-- Item 3: Tips mode malam -->
+          <li>Gunakan mode malam atau filter cahaya biru di HP kamu.</li>
+          <!-- Item 4: Tips vitamin A -->
+          <li>Perbanyak konsumsi makanan kaya vitamin A, seperti wortel dan ikan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer: Bagian bawah halaman dengan informasi hak cipta -->
+  <footer>
+    <!-- Paragraf Footer: Teks hak cipta -->
+    <p>© 2025 HealthLineID | Hidup Sehat untuk Semua</p>
+  </footer>
+
+  <!-- Script JavaScript: Kode JavaScript untuk fungsi interaktif -->
+  <script>
+    // Fungsi toggleDetail: Fungsi untuk menampilkan atau menyembunyikan detail tips
+    function toggleDetail(id) { // Parameter id: ID dari elemen detail yang akan di-toggle
+      const detail = document.getElementById(id); // Mengambil elemen berdasarkan ID
+      detail.style.display = (detail.style.display === 'block') ? 'none' : 'block'; // Mengubah display dari block ke none atau sebaliknya
+    }
+  </script>
+
+</body>
+</html>
